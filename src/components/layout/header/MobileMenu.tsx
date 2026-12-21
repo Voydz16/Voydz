@@ -36,7 +36,7 @@ export function MobileMenu() {
 
   return (
     // `onClose` keeps state in sync when the dialog is dismissed with Escape.
-    <dialog id="mn" aria-label="Menu" ref={ref} onClose={() => {
+    <dialog id="mn" aria-label="Menu" ref={ref} data-lenis-prevent onClose={() => {
         setMenuOpen(false);
         getLenis()?.start();
       }}>

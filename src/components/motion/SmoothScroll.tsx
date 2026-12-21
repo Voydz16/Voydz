@@ -1,49 +1,64 @@
 "use client";
 
-import Lenis from "lenis";
-import { useEffect } from "react";
+import "lenis/dist/lenis.css";
+import { ReactLenis, useLenis } from "lenis/react";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { isCalm } from "@/lib/motion";
 import { setLenis } from "@/lib/smooth-scroll";
 
 /**
- * Inertial smooth scrolling (Lenis) driven by GSAP's ticker, so scroll
- * position and ScrollTrigger animations update in the same frame.
- * Also refreshes ScrollTrigger once fonts and images have settled.
+ * Inertial smooth scrolling for the whole page. Wheel and trackpad glide;
+ * touch keeps the browser's native scroll. Not started for visitors who
+ * prefer reduced motion.
  */
-export function SmoothScroll() {
+export function SmoothScroll({ children }: { children: ReactNode }) {
+  // Read on the client's first render: the boot script has already set the
+  // class by then. Server and client produce the same DOM either way, since
+  // the root Lenis component renders no element of its own.
+  const [enabled] = useState(() => !isCalm());
+  if (!enabled) return <>{children}</>;
+
+  return (
+    <ReactLenis
+      root
+      autoRaf={false}
+      options={{ lerp: 0.09, smoothWheel: true, anchors: true, syncTouch: false, autoRaf: false }}
+    >
+      <LenisBridge />
+      {children}
+    </ReactLenis>
+  );
+}
+
+/** Drives Lenis from GSAP's ticker and keeps ScrollTrigger in step with it. */
+function LenisBridge() {
+  const lenis = useLenis();
+  const pathname = usePathname();
+  const lastPath = useRef(pathname);
+
   useEffect(() => {
-    const refresh = () => ScrollTrigger.refresh();
-    document.fonts.ready.then(refresh);
-    if (document.readyState === "complete") refresh();
-    else window.addEventListener("load", refresh, { once: true });
-
-    let lenis: Lenis | null = null;
-    let raf: ((time: number) => void) | null = null;
-    if (!isCalm()) {
-      lenis = new Lenis({
-        lerp: 0.13,
-        wheelMultiplier: 1.15,
-        smoothWheel: true,
-        // Let the time-slot list and textarea scroll on their own.
-        allowNestedScroll: true,
-        autoRaf: false,
-      });
-      setLenis(lenis);
-      lenis.on("scroll", ScrollTrigger.update);
-      const instance = lenis;
-      raf = (time) => instance.raf(time * 1000);
-      gsap.ticker.add(raf);
-      gsap.ticker.lagSmoothing(0);
-    }
-
+    if (!lenis) return;
+    setLenis(lenis);
+    lenis.on("scroll", ScrollTrigger.update);
+    const raf = (time: number) => lenis.raf(time * 1000);
+    gsap.ticker.add(raf);
+    gsap.ticker.lagSmoothing(0);
+    ScrollTrigger.refresh();
     return () => {
-      window.removeEventListener("load", refresh);
-      if (raf) gsap.ticker.remove(raf);
-      lenis?.destroy();
+      gsap.ticker.remove(raf);
+      lenis.off("scroll", ScrollTrigger.update);
       setLenis(null);
     };
-  }, []);
+  }, [lenis]);
+
+  // New pages start at the top.
+  useEffect(() => {
+    if (!lenis || pathname === lastPath.current) return;
+    lastPath.current = pathname;
+    lenis.scrollTo(0, { immediate: true });
+  }, [lenis, pathname]);
 
   return null;
 }

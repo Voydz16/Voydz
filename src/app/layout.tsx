@@ -2,12 +2,13 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { Footer } from "@/components/layout/footer/Footer";
 import { Header } from "@/components/layout/header/Header";
+import { ScrollBlur } from "@/components/motion/ScrollBlur";
+import { ScrollRefresh } from "@/components/motion/ScrollRefresh";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { SvgSprite } from "@/components/ui/icons";
 import { siteConfig } from "@/config/site";
 import { motionBootScript } from "@/lib/motion";
 import { SiteProvider } from "@/providers/SiteProvider";
-import "lenis/dist/lenis.css";
 import "./globals.css";
 
 const interTight = localFont({
@@ -59,11 +60,14 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body>
         <SvgSprite />
         <SiteProvider>
-          <Header />
-          {children}
-          <Footer />
+          <SmoothScroll>
+            <Header />
+            {children}
+            <Footer />
+            <ScrollBlur />
+          </SmoothScroll>
         </SiteProvider>
-        <SmoothScroll />
+        <ScrollRefresh />
       </body>
     </html>
   );

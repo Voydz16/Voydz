@@ -117,7 +117,7 @@ export function BookingForm() {
           ))}
         </select>
         <label htmlFor="ms">About the project</label>
-        <textarea id="ms" value={message} onChange={(e) => setMessage(e.target.value)} />
+        <textarea id="ms" data-lenis-prevent value={message} onChange={(e) => setMessage(e.target.value)} />
       </div>
 
       <div id="cd">
@@ -173,7 +173,7 @@ export function BookingForm() {
         <div className="mh">
           <span id="dt">{clock && formatDay(day, { weekday: "short", day: "numeric", month: "short" })}</span>
         </div>
-        <div id="tl">
+        <div id="tl" data-lenis-prevent>
           {clock &&
             SLOTS.map((s) => (
               <button key={s} type="button" aria-pressed={s === slot} onClick={() => selectSlot(s)}>

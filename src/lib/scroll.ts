@@ -18,9 +18,11 @@ export function targetY(hash: Hash): number {
   return el.getBoundingClientRect().top + window.scrollY - (hash === "#book" ? BOOK_OFFSET : 0);
 }
 
+const easeOutExpo = (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t));
+
 function scrollToY(top: number): void {
   const lenis = getLenis();
-  if (lenis) lenis.scrollTo(top, { duration: 1.1 });
+  if (lenis) lenis.scrollTo(top, { duration: 1.2, easing: easeOutExpo });
   else window.scrollTo({ top, behavior: isCalm() ? "auto" : "smooth" });
 }
 

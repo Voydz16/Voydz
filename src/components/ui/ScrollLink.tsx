@@ -19,6 +19,9 @@ export function ScrollLink({ href, need, onClick, children, ...rest }: ScrollLin
     onClick?.(event);
     if (event.defaultPrevented) return;
     event.preventDefault();
+    // Lenis also handles hash links (anchors: true); stop it from re-targeting
+    // without our offsets (hero service picker, header clearance).
+    event.stopPropagation();
     setMenuOpen(false);
     if (need) setNeed(need);
     scrollToHash(href);
