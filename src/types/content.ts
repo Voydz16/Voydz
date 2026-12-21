@@ -1,4 +1,4 @@
-import type { StaticImageData } from "next/image";
+import type { SiteImage } from "@/config/images";
 
 /** An in-page anchor such as `#book`. */
 export type Hash = `#${string}`;
@@ -12,7 +12,7 @@ export interface Capability {
   title: string;
   description: string;
   tags: string[];
-  image: StaticImageData;
+  image: SiteImage;
   alt: string;
 }
 
@@ -20,7 +20,7 @@ export interface Project {
   title: string;
   description: string;
   meta: { label: string; value: string }[];
-  image: StaticImageData;
+  image: SiteImage;
   alt: string;
   /** Pre-selects this service in the booking form. */
   need: string;
@@ -29,14 +29,14 @@ export interface Project {
 export interface ProcessStep {
   title: string;
   text: string;
-  image: StaticImageData;
+  image: SiteImage;
   alt: string;
 }
 
 export interface AssetProduct {
   title: string;
   description: string;
-  image: StaticImageData;
+  image: SiteImage;
   alt: string;
 }
 
@@ -52,5 +52,5 @@ export interface PricingPlan {
 export interface TeamMember {
   discipline: string;
   skills: string[];
-  image: StaticImageData;
+  image: SiteImage;
 }

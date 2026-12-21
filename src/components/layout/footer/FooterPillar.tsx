@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import pillarSprite from "@/assets/images/pillar.webp";
+import { images } from "@/config/images";
 import { gsap } from "@/lib/gsap";
 import { isCalm } from "@/lib/motion";
 
@@ -33,7 +33,7 @@ export function FooterPillar() {
       ctx.drawImage(sprite, frame * FRAME_W, 0, FRAME_W, FRAME_H, 0, 0, FRAME_W, FRAME_H);
     };
     sprite.onload = draw;
-    sprite.src = pillarSprite.src;
+    sprite.src = images.pillarSprite.src;
 
     if (isCalm()) return;
 

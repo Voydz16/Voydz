@@ -11,7 +11,7 @@ import "lenis/dist/lenis.css";
 import "./globals.css";
 
 const interTight = localFont({
-  src: "../assets/fonts/inter-tight.woff2",
+  src: "../../public/fonts/inter-tight.woff2",
   weight: "100 900",
   display: "swap",
   variable: "--font-inter-tight",
@@ -21,6 +21,15 @@ export const metadata: Metadata = {
   title: siteConfig.title,
   description: siteConfig.description,
   applicationName: siteConfig.title,
+  // Files live in /public; the web app manifest comes from app/manifest.ts.
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icons/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/icons/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+    ],
+    apple: [{ url: "/icons/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
   keywords: ["creative agency", "brand identity", "packaging", "websites", "UI/UX", "motion", "3D", "Faisalabad"],
   openGraph: {
     type: "website",

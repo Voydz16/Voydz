@@ -1,7 +1,6 @@
 import Image from "next/image";
-import assetsImage from "@/assets/images/assets.jpg";
-import studioImage from "@/assets/images/studio.jpg";
 import { ArrowIcon } from "@/components/ui/icons";
+import { images } from "@/config/images";
 import { ScrollLink } from "@/components/ui/ScrollLink";
 import { ImageReveal } from "@/components/motion/ImageReveal";
 import "./divisions.css";
@@ -15,7 +14,7 @@ export function Divisions() {
           <article className="dc bz">
             <div className="im">
               <Image
-                src={studioImage}
+                src={images.studio}
                 alt="A person standing in a large glowing orange doorway"
                 sizes="(max-width: 820px) 100vw, 62vw"
               />
@@ -34,7 +33,7 @@ export function Divisions() {
           <article className="dc bz">
             <div className="im">
               <Image
-                src={assetsImage}
+                src={images.assetsDivision}
                 alt="Chunky 3D icon tiles in black, white and orange"
                 sizes="(max-width: 820px) 100vw, 33vw"
               />

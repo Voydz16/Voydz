@@ -1,6 +1,4 @@
-import cafe from "@/assets/images/cafe.jpg";
-import smash from "@/assets/images/smash.jpg";
-import solora from "@/assets/images/solora.jpg";
+import { images } from "@/config/images";
 import type { Project } from "@/types/content";
 
 export const projects: Project[] = [
@@ -11,7 +9,7 @@ export const projects: Project[] = [
       { label: "Type", value: "Brand identity" },
       { label: "Made by", value: "VOYDZ Studio" },
     ],
-    image: cafe,
+    image: images.workCafeWest,
     alt: "Two paper coffee cups and scattered beans",
     need: "Brand identity",
   },
@@ -22,7 +20,7 @@ export const projects: Project[] = [
       { label: "Type", value: "Brand and app design" },
       { label: "Platform", value: "Mobile" },
     ],
-    image: smash,
+    image: images.workSmash,
     alt: "Orange padel balls on a black court",
     need: "UI/UX",
   },
@@ -33,7 +31,7 @@ export const projects: Project[] = [
       { label: "Type", value: "Brand and dashboard" },
       { label: "Platform", value: "Web" },
     ],
-    image: solora,
+    image: images.workSolora,
     alt: "Rows of solar panels under an orange sun",
     need: "UI/UX",
   },

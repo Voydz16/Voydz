@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 import { Fragment, useEffect, useRef, useState } from "react";
-import heroImage from "@/assets/images/hero.jpg";
 import { ArrowIcon } from "@/components/ui/icons";
+import { images } from "@/config/images";
 import { ScrollLink } from "@/components/ui/ScrollLink";
 import { services } from "@/content/services";
 import { gsap, useGSAP } from "@/lib/gsap";
@@ -189,7 +189,7 @@ export function Hero() {
       <div id="stk">
         <Image
           id="ps"
-          src={heroImage}
+          src={images.hero}
           alt="A black figure with a glowing orange void where its face would be"
           sizes="100vw"
           loading="eager"
