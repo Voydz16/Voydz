@@ -1,0 +1,289 @@
+/*
+ * Floating navigation bar: separate dark segments joined by curved "necks".
+ * Segment ends are circles (64px logo, 56px pills); each neck is a strip whose
+ * top and bottom are cut by circles tangent to both ends, giving smooth fillets.
+ */
+
+#hd {
+  position: fixed;
+  z-index: 30;
+  inset: 0 0 auto;
+  display: flex;
+  justify-content: center;
+  padding: 14px var(--x) 0;
+  pointer-events: none;
+}
+
+.nb {
+  --nb: #151515;
+  --nb-text: #ffffffd9;
+  display: flex;
+  align-items: center;
+  pointer-events: auto;
+  /* Follows the joined silhouette: a faint rim for dark sections, depth for light ones. */
+  filter: drop-shadow(0 0 1px #ffffff38) drop-shadow(0 14px 22px #00000059);
+}
+
+.nb-blob {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: none;
+  align-items: center;
+  height: 56px;
+  border-radius: 28px;
+  background: var(--nb);
+  color: #fff;
+}
+
+.nb-neck {
+  position: relative;
+  z-index: 0;
+  flex: none;
+  background: var(--nb);
+}
+
+.nb-neck-logo {
+  width: 25.27px;
+  height: 64px;
+  margin: 0 -5.81px 0 -5.46px;
+  -webkit-mask: radial-gradient(circle at 12.92px 5.42px, #0000 15.33px, #000 15.83px), radial-gradient(circle at 12.92px 58.58px, #0000 15.33px, #000 15.83px);
+  -webkit-mask-composite: source-in;
+  mask: radial-gradient(circle at 12.92px 5.42px, #0000 15.33px, #000 15.83px), radial-gradient(circle at 12.92px 58.58px, #0000 15.33px, #000 15.83px);
+  mask-composite: intersect;
+}
+
+.nb-neck-links,
+.nb-neck-time {
+  width: 25.98px;
+  height: 56px;
+  margin: 0 -5.99px 0 -5.99px;
+  -webkit-mask: radial-gradient(circle at 12.99px 0.47px, #0000 16.28px, #000 16.78px), radial-gradient(circle at 12.99px 55.53px, #0000 16.28px, #000 16.78px);
+  -webkit-mask-composite: source-in;
+  mask: radial-gradient(circle at 12.99px 0.47px, #0000 16.28px, #000 16.78px), radial-gradient(circle at 12.99px 55.53px, #0000 16.28px, #000 16.78px);
+  mask-composite: intersect;
+}
+
+/* ---------- Logo ---------- */
+.nb-logo {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  justify-content: center;
+  transition: transform 0.5s var(--e);
+}
+
+.nb-logo:hover {
+  transform: rotate(-8deg);
+}
+
+/* ---------- Links ---------- */
+.nb-links {
+  padding: 6px;
+  gap: 2px;
+}
+
+.nb-links a {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 18px;
+  border-radius: 22px;
+  font-size: 16px;
+  color: var(--nb-text);
+  transition: color 0.35s;
+}
+
+.nb-links a:hover {
+  color: #fff;
+}
+
+.nb-links a.on {
+  color: var(--k);
+}
+
+.nb-links svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+.nb-pill {
+  position: absolute;
+  top: 6px;
+  left: 0;
+  width: 0;
+  height: 44px;
+  border-radius: 22px;
+  background: linear-gradient(#fff, #e8e8e5);
+  box-shadow: inset 0 -2px #0000001f, 0 3px 8px #0006;
+  transition:
+    transform 0.55s var(--e),
+    width 0.55s var(--e);
+}
+
+/* Before the pill has been measured, the active link carries its own background. */
+.nb-links:not(.ready) a.on {
+  background: linear-gradient(#fff, #e8e8e5);
+}
+
+/* ---------- Studio time ---------- */
+.nb-time {
+  gap: 9px;
+  padding: 0 22px;
+  font-size: 15px;
+  color: var(--nb-text);
+}
+
+.nb-time svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+.nb-clock {
+  display: inline-flex;
+  gap: 6px;
+  min-width: 8.5ch;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Call to action ---------- */
+.nb-act {
+  gap: 6px;
+  padding: 6px;
+}
+
+.nb-book {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nb-cta,
+.nb-go {
+  height: 44px;
+  background: var(--o);
+  color: var(--k);
+  box-shadow: inset 0 1px #ffffff66, inset 0 -2px #00000033;
+  transition: background 0.3s;
+}
+
+.nb-cta {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 22px;
+  border-radius: 22px;
+  font-size: 16px;
+}
+
+.nb-go {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  border-radius: 50%;
+}
+
+.nb-go svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.35s var(--e);
+}
+
+.nb-book:hover .nb-cta,
+.nb-book:hover .nb-go {
+  background: #ff6633;
+}
+
+.nb-book:hover .nb-go svg {
+  transform: translateX(3px);
+}
+
+.nb-menu {
+  display: none;
+  align-items: center;
+  height: 44px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 22px;
+  background: linear-gradient(#fff, #e8e8e5);
+  color: var(--k);
+  font-size: 16px;
+  box-shadow: inset 0 -2px #0000001f;
+  cursor: pointer;
+}
+
+/* Hidden until the hero intro slides it in. */
+.intro #hd {
+  transform: translateY(-100%);
+}
+
+/* ---------- Full-screen menu ---------- */
+#mn {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  background: var(--k);
+  color: #fff;
+  padding: 20px var(--x);
+  overflow: auto;
+}
+
+#mn[open] {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+#mn a {
+  font-size: clamp(44px, 13vw, 80px);
+  line-height: 1.12;
+  letter-spacing: -0.05em;
+}
+
+#mn .pill {
+  position: absolute;
+  top: 14px;
+  right: var(--x);
+}
+
+/* The studio time goes first when space runs short. */
+@media (max-width: 1100px) {
+  .nb-time,
+  .nb-neck-time {
+    display: none;
+  }
+}
+
+/* Small screens: logo, menu and the call button. */
+@media (max-width: 900px) {
+  .nb-links,
+  .nb-neck-links {
+    display: none;
+  }
+
+  .nb-menu {
+    display: inline-flex;
+  }
+
+  .nb-cta {
+    display: none;
+  }
+}

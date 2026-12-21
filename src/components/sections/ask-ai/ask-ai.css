@@ -1,0 +1,18 @@
+#ai {
+  text-align: center;
+  margin: 0 var(--x) clamp(60px, 7vw, 110px);
+  padding: calc(clamp(30px, 3.6vw, 56px) + var(--bz)) calc(18px + var(--bz));
+}
+
+#ai p {
+  color: var(--m);
+  margin: 8px auto 20px;
+  max-width: 34em;
+}
+
+#ai div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}

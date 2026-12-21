@@ -1,0 +1,70 @@
+#team .in {
+  text-align: center;
+}
+
+#team h2 + p {
+  margin: 14px auto 0;
+  max-width: 30em;
+  color: var(--m);
+}
+
+#tm {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(10px, 1.1vw, 18px);
+  margin-top: clamp(36px, 5vw, 76px);
+  text-align: left;
+}
+
+.tc {
+  padding: calc(clamp(10px, 0.9vw, 14px) + var(--bz));
+}
+
+.tc .im {
+  aspect-ratio: 0.82;
+  background: #000;
+}
+
+.tc img {
+  transition: transform 1s var(--e);
+}
+
+.tc:hover img {
+  transform: scale(1.07);
+}
+
+.tc h3 {
+  padding: 18px 6px 6px;
+}
+
+.tc ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px 2px 4px;
+}
+
+.tc li {
+  background: linear-gradient(#fff, #f4f4f2);
+  border-radius: 9px;
+  padding: 5px 11px;
+  font-size: 15px;
+  box-shadow: 0 0 0 1px #0000000d, inset 0 1px #fff, 0 2px 0 #0000000f, 0 6px 12px -6px #0006;
+}
+
+@media (max-width: 980px) {
+  #tm {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .tc h3 {
+    font-size: 21px;
+  }
+
+  .tc li {
+    font-size: 14px;
+    padding: 4px 8px;
+  }
+}
