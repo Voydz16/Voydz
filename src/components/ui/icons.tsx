@@ -77,15 +77,6 @@ export function HomeIcon() {
   );
 }
 
-export function GlobeIcon() {
-  return (
-    <svg viewBox="0 0 20 20" aria-hidden="true">
-      <circle cx="10" cy="10" r="7.25" />
-      <path d="M2.75 10h14.5M10 2.75c2 2 3 4.5 3 7.25s-1 5.25-3 7.25c-2-2-3-4.5-3-7.25s1-5.25 3-7.25" />
-    </svg>
-  );
-}
-
 /** The VOYDZ "D" mark (from src/assets/D.svg), inlined so it stays sharp and needs no request. */
 export function LogoMark() {
   return (

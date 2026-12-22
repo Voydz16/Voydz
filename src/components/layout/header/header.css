@@ -19,6 +19,7 @@
   --nb-text: #ffffffd9;
   display: flex;
   align-items: center;
+  position: relative;
   pointer-events: auto;
   /* Follows the joined silhouette: a faint rim for dark sections, depth for light ones. */
   filter: drop-shadow(0 0 1px #ffffff38) drop-shadow(0 14px 22px #00000059);
@@ -54,7 +55,7 @@
 }
 
 .nb-neck-links,
-.nb-neck-time {
+.nb-neck-work {
   width: 25.98px;
   height: 56px;
   margin: 0 -5.99px 0 -5.99px;
@@ -133,27 +134,243 @@
   background: linear-gradient(#fff, #e8e8e5);
 }
 
-/* ---------- Studio time ---------- */
-.nb-time {
-  gap: 9px;
-  padding: 0 22px;
-  font-size: 15px;
-  color: var(--nb-text);
+.nb-pill.off {
+  opacity: 0;
 }
 
-.nb-time svg {
+.nb-caret {
+  width: 12px !important;
+  height: 12px !important;
+  margin-left: -3px;
+  stroke-width: 1.8 !important;
+  stroke-linecap: round;
+  transition: transform 0.35s var(--e);
+}
+
+.nb-links a.open .nb-caret {
+  transform: rotate(180deg);
+}
+
+/* ---------- Work ---------- */
+.nb-work {
+  padding: 6px;
+}
+
+.nb-work a {
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 20px;
+  border-radius: 22px;
+  font-size: 16px;
+  color: var(--nb-text);
+  transition:
+    color 0.35s,
+    background 0.35s,
+    box-shadow 0.35s;
+}
+
+.nb-work a:hover {
+  color: #fff;
+}
+
+.nb-work a.on {
+  background: linear-gradient(#fff, #e8e8e5);
+  box-shadow: inset 0 -2px #0000001f, 0 3px 8px #0006;
+  color: var(--k);
+}
+
+/* ---------- Services dropdown ----------
+ * As wide as the whole bar. An invisible strip above the open panel bridges
+ * the gap, so the pointer can travel from the link without closing it.
+ */
+.nb-drop {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  width: min(640px, calc(100vw - 2 * var(--x)));
+  padding-top: 10px;
+  pointer-events: none;
+}
+
+.sm {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(210px, 0.9fr);
+  gap: 6px;
+  padding: 7px;
+  border: 1px solid #ffffff12;
+  border-radius: 22px;
+  background: var(--nb);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px) scale(0.985);
+  transform-origin: 30% 0;
+  transition:
+    opacity 0.25s,
+    transform 0.4s var(--e),
+    visibility 0s 0.4s;
+}
+
+.sm.open {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  pointer-events: auto;
+  transition:
+    opacity 0.25s,
+    transform 0.45s var(--e);
+}
+
+.sm.open::before {
+  content: "";
+  position: absolute;
+  inset: -12px 0 100%;
+}
+
+.sm-list {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sm-list a {
+  display: grid;
+  grid-template-columns: 30px 1fr 18px;
+  align-items: center;
+  padding: 12px 13px;
+  border-radius: 15px;
+  color: #fff;
+  transition: background 0.3s;
+}
+
+.sm-list a.on {
+  background: #ffffff0f;
+  box-shadow: inset 0 1px #ffffff0d;
+}
+
+.sm-n {
+  font-size: 13px;
+  color: #ffffff59;
+  font-variant-numeric: tabular-nums;
+  transition: color 0.3s;
+}
+
+.sm-t {
+  display: grid;
+  gap: 4px;
+  transition: transform 0.4s var(--e);
+}
+
+.sm-t b {
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.sm-t small {
+  font-size: 12px;
+  color: #ffffff73;
+  transition: color 0.3s;
+}
+
+.sm-go {
+  opacity: 0;
+  transform: translateX(-6px);
+  transition:
+    opacity 0.3s,
+    transform 0.4s var(--e);
+}
+
+.sm-go svg {
   width: 18px;
   height: 18px;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.5;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-.nb-clock {
-  display: inline-flex;
-  gap: 6px;
-  min-width: 8.5ch;
-  font-variant-numeric: tabular-nums;
+.sm-list a.on .sm-n {
+  color: var(--o);
+}
+
+.sm-list a.on .sm-t {
+  transform: translateX(4px);
+}
+
+.sm-list a.on small {
+  color: #ffffffa6;
+}
+
+.sm-list a.on .sm-go {
+  opacity: 1;
+  transform: none;
+}
+
+.sm-card {
+  position: relative;
+  overflow: hidden;
+  min-height: 250px;
+  border-radius: 16px;
+  background: #0a0a0a;
+}
+
+.sm-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.06);
+  transition:
+    opacity 0.45s,
+    transform 0.8s var(--e);
+}
+
+.sm-card img.on {
+  opacity: 1;
+  transform: none;
+}
+
+.sm-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#0000 35%, #000000d9);
+}
+
+.sm-mark {
+  position: absolute;
+  z-index: 1;
+  top: 14px;
+  left: 16px;
+}
+
+.sm-cap {
+  position: absolute;
+  z-index: 1;
+  inset: auto 16px 15px;
+}
+
+.sm-cap span {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--o);
+}
+
+.sm-cap p {
+  max-width: 24ch;
+  margin: 8px 0 0;
+  font-size: 16px;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: #fff;
 }
 
 /* ---------- Call to action ---------- */
@@ -264,18 +481,13 @@
   right: var(--x);
 }
 
-/* The studio time goes first when space runs short. */
-@media (max-width: 1100px) {
-  .nb-time,
-  .nb-neck-time {
-    display: none;
-  }
-}
-
 /* Small screens: logo, menu and the call button. */
 @media (max-width: 900px) {
   .nb-links,
-  .nb-neck-links {
+  .nb-neck-links,
+  .nb-work,
+  .nb-neck-work,
+  .nb-drop {
     display: none;
   }
 
@@ -286,4 +498,42 @@
   .nb-cta {
     display: none;
   }
+}
+
+/* ---------- Services dropdown: footer link ---------- */
+.sm-side {
+  display: grid;
+  align-content: space-between;
+  gap: 6px;
+}
+
+.sm-all {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 8px;
+  margin: 4px 0 6px 18px;
+  padding: 10px 0;
+  font-size: 15px;
+  color: #ffffffa6;
+  transition: color 0.3s;
+}
+
+.sm-all:hover {
+  color: #fff;
+}
+
+.sm-all svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.35s var(--e);
+}
+
+.sm-all:hover svg {
+  transform: translateX(3px);
 }

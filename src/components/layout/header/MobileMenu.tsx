@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { ScrollLink } from "@/components/ui/ScrollLink";
 import { mainNav } from "@/config/navigation";
@@ -43,11 +44,17 @@ export function MobileMenu() {
       <button className="pill l" id="mc" type="button" onClick={() => setMenuOpen(false)}>
         Close
       </button>
-      {mainNav.map((link) => (
-        <ScrollLink key={link.href} href={link.href}>
-          {link.label}
-        </ScrollLink>
-      ))}
+      {mainNav.map((link) =>
+        link.href === "#services" ? (
+          <Link key={link.href} href="/services" onClick={() => setMenuOpen(false)}>
+            {link.label}
+          </Link>
+        ) : (
+          <ScrollLink key={link.href} href={link.href}>
+            {link.label}
+          </ScrollLink>
+        ),
+      )}
       <ScrollLink href="#book">Book a call</ScrollLink>
     </dialog>
   );

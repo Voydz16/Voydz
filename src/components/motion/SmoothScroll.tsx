@@ -6,7 +6,19 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { isCalm } from "@/lib/motion";
+import { scrollToHash } from "@/lib/scroll";
 import { setLenis } from "@/lib/smooth-scroll";
+import type { Hash } from "@/types/content";
+
+/** Scrolls to the section in the URL hash once the new page has laid out. */
+function landOnHash() {
+  const hash = window.location.hash as Hash;
+  if (hash.length < 2 || !document.querySelector(hash === "#services" ? "#sv" : hash)) return;
+  requestAnimationFrame(() => {
+    ScrollTrigger.refresh();
+    scrollToHash(hash);
+  });
+}
 
 /**
  * Inertial smooth scrolling for the whole page. Wheel and trackpad glide;
@@ -53,12 +65,19 @@ function LenisBridge() {
     };
   }, [lenis]);
 
-  // New pages start at the top.
+  // New pages start at the top, or at the section a link like "/#work" names.
   useEffect(() => {
     if (!lenis || pathname === lastPath.current) return;
     lastPath.current = pathname;
     lenis.scrollTo(0, { immediate: true });
+    ScrollTrigger.refresh();
+    landOnHash();
   }, [lenis, pathname]);
+
+  // A first visit to "/#work" from another page or a shared link.
+  useEffect(() => {
+    if (lenis) landOnHash();
+  }, [lenis]);
 
   return null;
 }

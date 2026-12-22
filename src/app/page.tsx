@@ -15,9 +15,9 @@ export default function HomePage() {
   return (
     <main>
       <Hero />
-      <About />
-      <Divisions />
-      <ServiceStack />
+      {/* <About /> */}
+      {/* <Divisions />
+      <ServiceStack /> */}
       <Work />
       <Process />
       <AssetsCarousel />
