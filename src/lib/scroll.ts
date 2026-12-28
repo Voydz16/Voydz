@@ -20,7 +20,7 @@ export function targetY(hash: Hash): number {
 
 const easeOutExpo = (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t));
 
-function scrollToY(top: number): void {
+export function scrollToY(top: number): void {
   const lenis = getLenis();
   if (lenis) lenis.scrollTo(top, { duration: 1.2, easing: easeOutExpo });
   else window.scrollTo({ top, behavior: isCalm() ? "auto" : "smooth" });

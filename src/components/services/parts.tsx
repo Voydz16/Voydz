@@ -1,7 +1,9 @@
 import { Fragment } from "react";
+import { ServiceStack } from "@/components/sections/service-stack/ServiceStack";
 import { SplitHeading } from "@/components/ui/SplitText";
 import { ArrowIcon } from "@/components/ui/icons";
 import { ScrollLink } from "@/components/ui/ScrollLink";
+import { approachSteps } from "@/content/process";
 
 /** Page heading whose words rise in one after another on load. */
 export function PageTitle({ text }: { text: string }) {
@@ -16,6 +18,13 @@ export function PageTitle({ text }: { text: string }) {
         </Fragment>
       ))}
     </h1>
+  );
+}
+
+/** Our approach: the four steps as stacking cards. */
+export function ProcessCards() {
+  return (
+    <ServiceStack title="Our approach" items={approachSteps.map(({ text, ...step }) => ({ ...step, description: text }))} />
   );
 }
 

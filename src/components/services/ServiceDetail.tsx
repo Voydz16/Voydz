@@ -4,10 +4,9 @@ import { HeadingReveal } from "@/components/motion/HeadingReveal";
 import { ArrowIcon } from "@/components/ui/icons";
 import { ScrollLink } from "@/components/ui/ScrollLink";
 import { SplitHeading } from "@/components/ui/SplitText";
-import { processSteps } from "@/content/process";
 import { projects } from "@/content/projects";
 import { servicePages, type ServicePage } from "@/content/service-pages";
-import { PageTitle, ServiceCta } from "./parts";
+import { PageTitle, ProcessCards, ServiceCta } from "./parts";
 import "./services.css";
 
 const number = (i: number) => String(i + 1).padStart(2, "0");
@@ -114,28 +113,7 @@ export function ServiceDetail({ service }: { service: ServicePage }) {
       </section>
 
       {/* ---------- How we work ---------- */}
-      <section className="svp-steps">
-        <div className="in">
-          <div className="svp-head">
-            <SplitHeading text="How we work" />
-            <p className="mut">The same four steps on every project, so you always know what comes next.</p>
-          </div>
-          <ol>
-            {processSteps.map((step, i) => (
-              <li key={step.title}>
-                <span className="svp-big">{number(i)}</span>
-                <div>
-                  <h3>{step.title}</h3>
-                  <p className="mut">{step.text}</p>
-                </div>
-                <div className="im" aria-hidden="true">
-                  <Image src={step.image} alt="" sizes="200px" />
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
+      <ProcessCards />
 
       {/* ---------- Built for ---------- */}
       <section className="svp-stages">

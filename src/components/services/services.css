@@ -1,5 +1,5 @@
 /*
- * Services pages: the index (/services) and one page per service.
+ * Service detail pages (/services/[slug]). The index lives in fall-through.css.
  * Light sections on --w, with dark bezel cards for work and the closing call.
  */
 
@@ -214,46 +214,16 @@
   margin: 0;
 }
 
-/* ---------- How we work ---------- */
-.svp-steps ol {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  border-top: 1px solid #0000001a;
+/* ---------- How we work ----------
+ * The stacking cards follow the dark work section, so they join it: no rounded
+ * top to show a light notch, and no second band of space.
+ */
+.svp-work + #stack {
+  border-radius: 0;
 }
 
-.svp-steps li {
-  display: grid;
-  grid-template-columns: minmax(80px, 0.6fr) minmax(0, 1.6fr) 180px;
-  align-items: center;
-  gap: 32px;
-  padding: clamp(22px, 2.6vw, 40px) 0;
-  border-bottom: 1px solid #0000001a;
-}
-
-.svp-steps li > div:not(.im) {
-  display: grid;
-  gap: 10px;
-}
-
-.svp-steps li p {
-  max-width: 52ch;
-}
-
-.svp-big {
-  font-size: clamp(44px, 6vw, 96px);
-  line-height: 1;
-  letter-spacing: -0.06em;
-  color: #0000001f;
-  transition: color 0.4s;
-}
-
-.svp-steps li:hover .svp-big {
-  color: var(--o);
-}
-
-.svp-steps .im {
-  aspect-ratio: 10 / 9;
+.svp .svp-work + #stack .in {
+  padding-top: 0;
 }
 
 /* ---------- Built for ---------- */
@@ -488,175 +458,11 @@
     grid-template-columns: 1fr;
   }
 
-  .svp-steps li {
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
-
-  .svp-steps .im {
-    display: none;
-  }
-
   .svp-cover .im {
     aspect-ratio: 4 / 3;
   }
 
   .svp-faq details p {
     padding-right: 0;
-  }
-}
-
-/* ---------- Stacking service cards (/services) ----------
- * Each card pins in a full-height sticky wrapper; later wrappers sit higher
- * and slide over it. The transform goes on the inner card, never the wrapper.
- */
-.stk {
-  position: relative;
-  background: #000;
-  color: #fff;
-}
-
-.stk-wrap {
-  position: sticky;
-  top: 0;
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  height: 100vh;
-  height: 100svh;
-  /* Each card pins a little lower than the one before, so the edges of the
-     earlier cards stay visible above it as a stack. */
-  --peek: 26px;
-  padding: calc(76px + var(--i) * var(--peek)) 45px 0;
-  perspective: 1200px;
-}
-
-.stk-card {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  width: 100%;
-  max-width: 1600px;
-  height: min(85vh, calc(100svh - 96px - 4 * var(--peek)));
-  border-radius: 40px;
-  background: #111;
-  /* A lit top edge and a shadow cast upwards keep each layer of the stack readable. */
-  box-shadow:
-    inset 0 1px #ffffff26,
-    0 0 0 1px #ffffff0d,
-    0 -14px 30px -10px #000;
-  transform-origin: center top;
-  will-change: transform;
-}
-
-.stk-tx {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 24px;
-  min-height: 0;
-  padding: clamp(40px, 5vw, 96px);
-}
-
-.stk-n {
-  font-size: clamp(40px, 3.9vw, 56px);
-  line-height: 1;
-  letter-spacing: -0.04em;
-}
-
-.stk-body {
-  display: grid;
-  justify-items: start;
-  gap: 18px;
-}
-
-.stk-title {
-  font-size: clamp(30px, 2.8vw, 40px);
-  line-height: 1.05;
-  letter-spacing: -0.035em;
-  color: #fff;
-}
-
-.stk-desc {
-  display: -webkit-box;
-  max-width: 24ch;
-  overflow: hidden;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  font-size: clamp(20px, 2.1vw, 30px);
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-  color: #7a7a7a;
-}
-
-.stk-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.stk-tags li {
-  padding: 8px 18px;
-  border-radius: 99px;
-  background: #333;
-  font-size: clamp(15px, 1.25vw, 18px);
-}
-
-.stk-body .pill {
-  margin-top: 6px;
-}
-
-.stk-img {
-  position: relative;
-  margin: 36px 36px 36px 0;
-  overflow: hidden;
-  border-radius: 28px;
-  background: #1a1a1a;
-}
-
-.stk-img img {
-  position: absolute;
-  inset: 0;
-}
-
-@media (max-width: 767px) {
-  .stk-wrap {
-    --peek: 16px;
-    padding: calc(76px + var(--i) * var(--peek)) 14px 0;
-  }
-
-  .stk-card {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto minmax(0, 1fr);
-    height: calc(100svh - 92px - 4 * var(--peek));
-    border-radius: 28px;
-  }
-
-  .stk-tx {
-    gap: 14px;
-    padding: 26px 24px 18px;
-  }
-
-  .stk-body {
-    gap: 12px;
-  }
-
-  .stk-desc {
-    max-width: none;
-  }
-
-  .stk-tags li {
-    padding: 6px 13px;
-  }
-
-  .stk-img {
-    margin: 0 14px 14px;
-    border-radius: 20px;
-  }
-}
-
-/* Very short phones: drop the button so the copy never gets cut. */
-@media (max-width: 767px) and (max-height: 700px) {
-  .stk-body .pill {
-    display: none;
   }
 }

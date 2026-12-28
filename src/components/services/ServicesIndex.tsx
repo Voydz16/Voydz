@@ -1,59 +1,115 @@
 import Image from "next/image";
-import type React from "react";
-import Link from "next/link";
+import { Fragment } from "react";
 import { HeadingReveal } from "@/components/motion/HeadingReveal";
 import { ArrowIcon } from "@/components/ui/icons";
+import { ScrollLink } from "@/components/ui/ScrollLink";
+import { images, type SiteImage } from "@/config/images";
 import { servicePages } from "@/content/service-pages";
-import { PageTitle, ServiceCta } from "./parts";
-import { StackMotion } from "./StackMotion";
-import "./services.css";
+import { services } from "@/content/services";
+import { FallThroughMotion, type Circle } from "./FallThroughMotion";
+import { Closing } from "./Closing";
+import { Deliverables } from "./Deliverables";
+import { ProcessCards } from "./parts";
+import { StartingPoint } from "./StartingPoint";
+import "./fall-through.css";
+import "./more.css";
 
-const number = (i: number) => String(i + 1).padStart(2, "0");
+/** The circle in each picture that leads to the next one, in picture pixels. */
+const introCircle: Circle = { x: 600, y: 440, rx: 190, ry: 190 };
+const serviceCircles: Record<string, Circle> = {
+  "brand-design": { x: 389, y: 409, rx: 37, ry: 24 },
+  packaging: { x: 497, y: 183, rx: 123, ry: 123 },
+  "interfaces-websites": { x: 99, y: 285, rx: 49, ry: 46 },
+  "campaigns-social": { x: 585, y: 432, rx: 168, ry: 176 },
+  "motion-3d": { x: 878, y: 288, rx: 93, ry: 93 },
+};
 
-/** /services: every service as a large row that leads to its own page. */
-export function ServicesIndex() {
+const sentence = (tags: string[]) => tags.map((tag, i) => (i ? tag.toLowerCase() : tag)).join(", ");
+
+interface LayerProps {
+  image: SiteImage;
+  alt: string;
+  circle: Circle;
+  first?: boolean;
+}
+
+function Layer({ image, alt, circle, first }: LayerProps) {
   return (
-    <main className="svp">
-      <section className="svp-hero">
-        <div className="in">
-          <p className="svp-eyebrow">Services · {String(servicePages.length).padStart(2, "0")}</p>
-          <PageTitle text="What we can make for you" />
-          <p className="svp-intro">
-            Five ways we help brands get seen and used. Pick the one closest to what you need, or book a call and we’ll
-            work it out together.
-          </p>
-        </div>
-      </section>
+    <div className={first ? "ft-layer first" : "ft-layer"} data-circle={JSON.stringify(circle)}>
+      {/* Unoptimized: the zoom needs every pixel of the original. */}
+      <Image src={image} alt={alt} unoptimized loading="eager" fetchPriority={first ? "high" : "auto"} />
+    </div>
+  );
+}
 
-      <section className="stk" id="stk" aria-label="All services">
-        {servicePages.map((service, i) => (
-          <div className="stk-wrap" key={service.slug} style={{ zIndex: i + 1, "--i": i } as React.CSSProperties}>
-            <article className="stk-card">
-              <div className="stk-tx">
-                <span className="stk-n">{number(i)}</span>
-                <div className="stk-body">
-                  <h2 className="stk-title">{service.title}</h2>
-                  <p className="stk-desc">{service.summary}</p>
-                  <ul className="stk-tags">
-                    {service.tags.map((tag) => (
-                      <li key={tag}>{tag}</li>
-                    ))}
-                  </ul>
-                  <Link className="pill l" href={`/services/${service.slug}`}>
-                    View service <ArrowIcon />
-                  </Link>
+/**
+ * /services: full-screen pictures, one per service. Scrolling zooms into the
+ * circle in each picture, and the next service is waiting inside it.
+ * Pictures and words alternate so the reduced-motion layout reads in order.
+ */
+export function ServicesIndex() {
+  const stops = ["Start", ...servicePages.map((service) => service.title), "Choose a service"];
+
+  return (
+    <main className="ft-page">
+      <section className="ft" id="ft" aria-label="All services">
+        <div className="ft-stage">
+          <Layer
+            image={images.processStep4}
+            alt="A black sphere ringed with orange light over dark dunes"
+            circle={introCircle}
+            first
+          />
+          <div className="ft-tx first">
+            <h1>Every service leads into the next</h1>
+            <div>
+              <p>Five kinds of work from one team, so your brand, your box and your website belong together.</p>
+              <p className="ft-sub">Scroll to go in.</p>
+            </div>
+          </div>
+
+          {servicePages.map((service) => (
+            <div className="ft-pair" key={service.slug}>
+              <Layer image={service.image} alt={service.alt} circle={serviceCircles[service.slug]} />
+              <div className="ft-tx">
+                <h2>{service.title}</h2>
+                <div>
+                  <p>{service.summary}</p>
+                  <p className="ft-sub">{sentence(service.tags)}</p>
+                  <ScrollLink className="pill l" href="#book" need={service.need}>
+                    Start here <ArrowIcon />
+                  </ScrollLink>
                 </div>
               </div>
-              <div className="stk-img">
-                <Image src={service.image} alt={service.alt} sizes="(max-width: 767px) 90vw, 46vw" />
-              </div>
-            </article>
-          </div>
-        ))}
-        <StackMotion scope="#stk" />
-      </section>
+            </div>
+          ))}
 
-      <ServiceCta title="Not sure which one you need?" text="Tell us what’s missing and we’ll point you the right way." />
+          <div className="ft-layer end" />
+          <div className="ft-tx last">
+            <h2>Which one do you need?</h2>
+            <div>
+              {services.map(({ name }) => (
+                <Fragment key={name}>
+                  <ScrollLink href="#book" need={name}>
+                    {name}
+                  </ScrollLink>{" "}
+                </Fragment>
+              ))}
+            </div>
+          </div>
+
+          <div className="ft-dots">
+            {stops.map((label) => (
+              <button key={label} type="button" aria-label={label} />
+            ))}
+          </div>
+        </div>
+      </section>
+      <FallThroughMotion />
+      <ProcessCards />
+      <Deliverables />
+      <StartingPoint />
+      <Closing />
       <HeadingReveal />
     </main>
   );

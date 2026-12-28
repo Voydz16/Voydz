@@ -285,42 +285,41 @@ section {
   transform: none;
 }
 
+/* Each layer shows only inside its band. With the pointer near, it also skips a
+ * circle around it. Masks sit on the layers: on the parent they would cut off
+ * the backdrop. */
 .scroll-blur > span {
   position: absolute;
   inset: 0;
+  -webkit-mask: var(--band);
+  mask: var(--band);
+}
+
+.scroll-blur.hole > span {
+  --cut: radial-gradient(circle at var(--mx) var(--my), #0000 70px, #000 140px);
+  -webkit-mask: var(--cut), var(--band);
+  -webkit-mask-composite: source-in;
+  mask: var(--cut), var(--band);
+  mask-composite: intersect;
 }
 
 .scroll-blur > span:nth-child(1) {
-  backdrop-filter: blur(1px);
-  -webkit-mask: linear-gradient(#0000 0%, #000 25%, #000 50%, #0000 75%);
-  mask: linear-gradient(#0000 0%, #000 25%, #000 50%, #0000 75%);
+  backdrop-filter: blur(2px);
+  --band: linear-gradient(#0000 0%, #000 30%, #000 60%, #0000 85%);
 }
 
 .scroll-blur > span:nth-child(2) {
-  backdrop-filter: blur(3px);
-  -webkit-mask: linear-gradient(#0000 25%, #000 50%, #000 75%, #0000 100%);
-  mask: linear-gradient(#0000 25%, #000 50%, #000 75%, #0000 100%);
+  backdrop-filter: blur(5px);
+  --band: linear-gradient(#0000 35%, #000 60%, #000 85%, #0000 100%);
 }
 
 .scroll-blur > span:nth-child(3) {
-  backdrop-filter: blur(6px);
-  -webkit-mask: linear-gradient(#0000 50%, #000 75%, #000 100%);
-  mask: linear-gradient(#0000 50%, #000 75%, #000 100%);
-}
-
-.scroll-blur > span:nth-child(4) {
-  backdrop-filter: blur(12px);
-  -webkit-mask: linear-gradient(#0000 75%, #000 100%);
-  mask: linear-gradient(#0000 75%, #000 100%);
+  backdrop-filter: blur(10px);
+  --band: linear-gradient(#0000 70%, #000 92%);
 }
 
 @media (max-width: 820px) {
   .scroll-blur {
     height: 80px;
-  }
-
-  /* Three layers are plenty on small screens and cheaper to composite. */
-  .scroll-blur > span:nth-child(4) {
-    display: none;
   }
 }

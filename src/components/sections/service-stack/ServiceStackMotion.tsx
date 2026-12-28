@@ -6,7 +6,8 @@ import { isCalm } from "@/lib/motion";
 export function ServiceStackMotion() {
   useGSAP(() => {
     if (isCalm()) return;
-    const cards = gsap.utils.toArray<HTMLElement>(".fc");
+    // A page left behind stays in the DOM, hidden, so take only rendered cards.
+    const cards = gsap.utils.toArray<HTMLElement>(".fc").filter((card) => card.getClientRects().length > 0);
     cards.forEach((card, i) => {
       // Image drift inside each card.
       gsap.fromTo(

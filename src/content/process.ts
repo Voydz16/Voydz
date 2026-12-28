@@ -27,3 +27,23 @@ export const processSteps: ProcessStep[] = [
     alt: "",
   },
 ];
+
+/** The services pages' own wording of the process, with the same four pictures. */
+export const approachSteps: ProcessStep[] = [
+  {
+    title: "Discovery",
+    text: "As a first step we will meet with you to map out your exact needs, functionalities and goals for the project. We will customize the most suitable plan for you and give the best service for your business case.",
+  },
+  {
+    title: "Concept",
+    text: "Your new digital solution will be designed in-house based on data and with the best aesthetics. Our experienced partners take care of developing websites, apps, platforms and more integrated solutions.",
+  },
+  {
+    title: "Design / Development",
+    text: "Once you approve our design, we will hold a bi-weekly meeting with you to keep you updated with all the important aspects of your digital project. You will receive the best relationships and support from senior team members.",
+  },
+  {
+    title: "Launch and support",
+    text: "At the end of the project cycle, our priority is to meet all your expectations. We double down on responsive communication and effort to ensure a fast and on-point project turnover. Your idea is now reality with VOYDZ.",
+  },
+].map((step, i) => ({ ...step, image: processSteps[i].image, alt: processSteps[i].alt }));

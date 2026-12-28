@@ -6,61 +6,35 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ArrowRightIcon, HomeIcon, LogoMark } from "@/components/ui/icons";
 import { ScrollLink } from "@/components/ui/ScrollLink";
 import { mainNav, type NavLink } from "@/config/navigation";
-import { targetY } from "@/lib/scroll";
 import { useSite } from "@/providers/SiteProvider";
 import { MobileMenu } from "./MobileMenu";
 import { ServicesMenu } from "./ServicesMenu";
 import "./header.css";
 
-/** Every section the scroll spy tracks, in page order. */
-const spyLinks: NavLink[] = [{ href: "#top", label: "Home" }, ...mainNav];
+const navLinks: NavLink[] = [{ href: "#top", label: "Home" }, ...mainNav];
 /** Work has its own segment; the rest sit in the links segment. */
 const WORK = "#work";
-const links = spyLinks.filter((link) => link.href !== WORK);
+const links = navLinks.filter((link) => link.href !== WORK);
 
-/** A section counts as current once its top passes this share of the viewport. */
-const SPY_LINE = 0.4;
 /** Grace period before the dropdown closes, so the pointer can cross the gap. */
 const CLOSE_DELAY = 160;
 
 /**
  * Floating navigation: connected dark segments (logo, links, work, call to
- * action) joined by curved necks. A light pill follows the section in view,
- * and Services opens a dropdown as wide as the bar.
+ * action) joined by curved necks. A light pill marks the current page (scrolling
+ * never moves it), and Services opens a dropdown as wide as the bar.
  */
 export function Header() {
   const { setMenuOpen } = useSite();
   const pathname = usePathname();
-  const home = pathname === "/";
-  const [spyHref, setSpyHref] = useState<string>("#top");
-  // Off the home page the current route decides: Services for /services/*.
-  const activeHref = home ? spyHref : pathname.startsWith("/services") ? "#services" : "";
+  // The links stand for pages, so only the route decides which one is current.
+  const activeHref = pathname === "/" ? "#top" : pathname.startsWith("/services") ? "#services" : "";
   const [pill, setPill] = useState<{ x: number; w: number } | null>(null);
   const [servicesOpen, setServicesOpen] = useState(false);
   const navRef = useRef<HTMLElement>(null);
   const closeTimer = useRef<number | undefined>(undefined);
 
   const active = links.findIndex((link) => link.href === activeHref);
-
-  // Scroll spy, on the home page only.
-  useEffect(() => {
-    if (!home) return;
-    const update = () => {
-      const line = window.scrollY + window.innerHeight * SPY_LINE;
-      let current = spyLinks[0].href;
-      spyLinks.forEach((link) => {
-        if (line >= targetY(link.href)) current = link.href;
-      });
-      setSpyHref(current);
-    };
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    return () => {
-      window.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
-    };
-  }, [home]);
 
   // Move the pill under the active link, and keep it aligned when widths change.
   useLayoutEffect(() => {
@@ -150,7 +124,7 @@ export function Header() {
                   key={link.href}
                   href={link.href}
                   className={className}
-                  aria-current={i === active ? "location" : undefined}
+                  aria-current={i === active ? "page" : undefined}
                 >
                   {link.href === "#top" && <HomeIcon />}
                   {link.label}
@@ -161,11 +135,7 @@ export function Header() {
           <span className="nb-neck nb-neck-links" aria-hidden="true" />
 
           <div className="nb-blob nb-work">
-            <ScrollLink
-              href={WORK}
-              className={activeHref === WORK ? "on" : undefined}
-              aria-current={activeHref === WORK ? "location" : undefined}
-            >
+            <ScrollLink href={WORK}>
               Work
             </ScrollLink>
           </div>

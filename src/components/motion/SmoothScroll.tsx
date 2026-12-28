@@ -36,7 +36,7 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
     <ReactLenis
       root
       autoRaf={false}
-      options={{ lerp: 0.09, smoothWheel: true, anchors: true, syncTouch: false, autoRaf: false }}
+      options={{ lerp: 0.12, smoothWheel: true, anchors: true, syncTouch: false, autoRaf: false }}
     >
       <LenisBridge />
       {children}
