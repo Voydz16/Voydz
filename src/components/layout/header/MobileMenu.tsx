@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, type MouseEvent } from "react";
 import { ArrowRightIcon } from "@/components/ui/icons";
 import { ScrollLink } from "@/components/ui/ScrollLink";
-import { mainNav } from "@/config/navigation";
+import { mainNav, pageFor } from "@/config/navigation";
 import { gsap } from "@/lib/gsap";
 import { isCalm } from "@/lib/motion";
 import { getLenis } from "@/lib/smooth-scroll";
@@ -34,7 +34,7 @@ function Label({ text }: { text: string }) {
 export function MobileMenu() {
   const { menuOpen, setMenuOpen } = useSite();
   const ref = useRef<HTMLDialogElement>(null);
-  const services = usePathname().startsWith("/services");
+  const pathname = usePathname();
 
   useEffect(() => {
     const dialog = ref.current;
@@ -94,23 +94,28 @@ export function MobileMenu() {
       <button className="pill l" id="mc" type="button" onClick={() => setMenuOpen(false)}>
         Close
       </button>
-      {mainNav.map((link) =>
-        link.href === "#services" ? (
-          <Link
-            key={link.href}
-            href="/services"
-            aria-label={link.label}
-            aria-current={services ? "page" : undefined}
-            onClick={() => setMenuOpen(false)}
-          >
-            <Label text={link.label} />
-          </Link>
-        ) : (
+      {mainNav.map((link) => {
+        const href = link.href === "#services" ? "/services" : pageFor[link.href];
+        if (href) {
+          const current = pathname.startsWith(href);
+          return (
+            <Link
+              key={link.href}
+              href={href}
+              aria-label={link.label}
+              aria-current={current ? "page" : undefined}
+              onClick={() => setMenuOpen(false)}
+            >
+              <Label text={link.label} />
+            </Link>
+          );
+        }
+        return (
           <ScrollLink key={link.href} href={link.href} aria-label={link.label}>
             <Label text={link.label} />
           </ScrollLink>
-        ),
-      )}
+        );
+      })}
       <ScrollLink href="#book" aria-label="Book a call">
         <Label text="Book a call" />
       </ScrollLink>

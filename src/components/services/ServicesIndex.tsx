@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Fragment } from "react";
+import Link from "next/link";
 import { HeadingReveal } from "@/components/motion/HeadingReveal";
 import { ArrowIcon } from "@/components/ui/icons";
 import { ScrollLink } from "@/components/ui/ScrollLink";
@@ -25,6 +25,19 @@ const serviceCircles: Record<string, Circle> = {
 };
 
 const sentence = (tags: string[]) => tags.map((tag, i) => (i ? tag.toLowerCase() : tag)).join(", ");
+
+/** Each quick-pick name, pointed at the service page that actually covers it. */
+const serviceSlugFor: Record<string, string> = {
+  "Brand identity": "brand-design",
+  Packaging: "packaging",
+  "Graphic design": "brand-design",
+  "UI/UX": "interfaces-websites",
+  Websites: "interfaces-websites",
+  Campaigns: "campaigns-social",
+  Social: "campaigns-social",
+  Motion: "motion-3d",
+  "3D": "motion-3d",
+};
 
 interface LayerProps {
   image: SiteImage;
@@ -89,11 +102,9 @@ export function ServicesIndex() {
             <h2>Which one do you need?</h2>
             <div>
               {services.map(({ name }) => (
-                <Fragment key={name}>
-                  <ScrollLink href="#book" need={name}>
-                    {name}
-                  </ScrollLink>{" "}
-                </Fragment>
+                <Link key={name} href={`/services/${serviceSlugFor[name]}`}>
+                  {name}
+                </Link>
               ))}
             </div>
           </div>
@@ -106,7 +117,7 @@ export function ServicesIndex() {
         </div>
       </section>
       <FallThroughMotion />
-      <ProcessCards />
+      {/* <ProcessCards /> */}
       <Deliverables />
       <StartingPoint />
       <Closing />

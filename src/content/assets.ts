@@ -9,6 +9,18 @@ export const assetProducts: AssetProduct[] = [
     alt: "A wall of 3D icon tiles",
   },
   {
+    title: "Illustrations",
+    description: "A consistent style of figures and scenes, built to mix and match across a product.",
+    image: images.teamDesign,
+    alt: "A person sketching layouts at a desk",
+  },
+  {
+    title: "Logos",
+    description: "Ready-made marks and logo kits for projects that need a start, not a blank page.",
+    image: images.serviceBrand,
+    alt: "Black, white and orange cards fanned out",
+  },
+  {
     title: "Templates",
     description: "Layouts for decks, posters and posts, ready to fill with your own content.",
     image: images.assetTemplates,

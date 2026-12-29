@@ -5,6 +5,7 @@ import { ArrowIcon } from "@/components/ui/icons";
 import { ScrollLink } from "@/components/ui/ScrollLink";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { isCalm } from "@/lib/motion";
+import "./closing.css";
 
 /** The last screen: an orange circle opens out of the dark as you reach it. */
 export function Closing() {

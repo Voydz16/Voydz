@@ -32,3 +32,19 @@ export function SplitHeading({ text, after, ...rest }: SplitHeadingProps) {
 export function SplitWords({ text }: { text: string }) {
   return <>{splitWords(text, (word) => <span className="w">{word}</span>)}</>;
 }
+
+/** A page's h1, whose words rise in one after another on load. */
+export function SplitTitle({ text, className }: { text: string; className?: string }) {
+  return (
+    <h1 className={className}>
+      {text.split(" ").map((word, i) => (
+        <Fragment key={i}>
+          {i > 0 && " "}
+          <span className="sp">
+            <i style={{ animationDelay: `${0.08 + i * 0.06}s` }}>{word}</i>
+          </span>
+        </Fragment>
+      ))}
+    </h1>
+  );
+}

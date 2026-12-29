@@ -17,7 +17,8 @@
 }
 
 #pin .im {
-  height: 100%;
+  aspect-ratio: 11 / 8;
+  max-height: 100%;
   position: relative;
   border-radius: var(--r);
 }
@@ -74,6 +75,11 @@ html:not(.calm) .ps:not(.on) > div {
     align-content: start;
     gap: 14px;
   }
+
+  #pin .im {
+    aspect-ratio: auto;
+    height: 100%;
+  }
 }
 
 .calm #process {
@@ -86,5 +92,6 @@ html:not(.calm) .ps:not(.on) > div {
 }
 
 .calm #pin .im {
-  height: 60vh;
+  aspect-ratio: 11 / 8;
+  max-height: 60vh;
 }

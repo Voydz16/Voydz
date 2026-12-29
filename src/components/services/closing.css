@@ -1,0 +1,32 @@
+/* The last screen: "Bring us the empty space." Reused by any page that ends
+ * on a call to action, not only /services. */
+.cl {
+  background: var(--g);
+}
+
+.cl-fill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 90px var(--x);
+  background: radial-gradient(60% 55% at 50% 40%, #ff4a1214, transparent 70%), var(--w);
+  text-align: center;
+}
+
+.cl-title {
+  max-width: 9em;
+  font-size: clamp(52px, 10vw, 170px);
+  line-height: 0.95;
+  letter-spacing: -0.06em;
+  text-wrap: balance;
+}
+
+.cl-text {
+  max-width: 34ch;
+  color: var(--m);
+  font-size: clamp(18px, 1.5vw, 22px);
+}

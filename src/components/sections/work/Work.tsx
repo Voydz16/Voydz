@@ -14,9 +14,8 @@ export function Work() {
         <SplitHeading text="Selected work" />
         <p className="nt">Cover images are studio renders until final project shots go in.</p>
         {projects.map((project) => (
-          <article key={project.title} className="pj">
+          <article key={project.title} className="pj bz">
             <div className="tx">
-              <span className="ic" />
               <h3>{project.title}</h3>
               <p>{project.description}</p>
               <dl>

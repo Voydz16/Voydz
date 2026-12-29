@@ -54,3 +54,11 @@ export interface TeamMember {
   skills: string[];
   image: SiteImage;
 }
+
+export interface GraveyardItem {
+  type: string;
+  name: string;
+  year: string;
+  /** Why it never shipped. */
+  cause: string;
+}

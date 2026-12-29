@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ArrowRightIcon, HomeIcon, LogoMark } from "@/components/ui/icons";
 import { ScrollLink } from "@/components/ui/ScrollLink";
-import { mainNav, type NavLink } from "@/config/navigation";
+import { mainNav, pageFor, type NavLink } from "@/config/navigation";
 import { useSite } from "@/providers/SiteProvider";
 import { MobileMenu } from "./MobileMenu";
 import { ServicesMenu } from "./ServicesMenu";
@@ -28,7 +28,8 @@ export function Header() {
   const { setMenuOpen } = useSite();
   const pathname = usePathname();
   // The links stand for pages, so only the route decides which one is current.
-  const activeHref = pathname === "/" ? "#top" : pathname.startsWith("/services") ? "#services" : "";
+  const pageHash = Object.entries(pageFor).find(([, route]) => pathname.startsWith(route))?.[0];
+  const activeHref = pathname === "/" ? "#top" : pathname.startsWith("/services") ? "#services" : (pageHash ?? "");
   const [pill, setPill] = useState<{ x: number; w: number } | null>(null);
   const [servicesOpen, setServicesOpen] = useState(false);
   const navRef = useRef<HTMLElement>(null);
@@ -116,6 +117,14 @@ export function Header() {
                     <svg className="nb-caret" viewBox="0 0 12 12" aria-hidden="true">
                       <path d="m3 4.5 3 3 3-3" />
                     </svg>
+                  </Link>
+                );
+              }
+              const page = pageFor[link.href];
+              if (page) {
+                return (
+                  <Link key={link.href} href={page} className={className} aria-current={i === active ? "page" : undefined}>
+                    {link.label}
                   </Link>
                 );
               }

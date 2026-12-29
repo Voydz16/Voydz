@@ -1,4 +1,6 @@
-/* The sections below the approach cards on /services. Used on no other page. */
+/* Deliverables and the starting-point chooser, below the approach cards on
+ * /services. Used on no other page. The closing circle lives in closing.css,
+ * since Closing is reused elsewhere. */
 
 /* ---------- Deliverables: sliding lines ---------- */
 .dl {
@@ -33,10 +35,10 @@
 
 .dl-dot {
   flex: none;
-  width: 0.85em;
+  width: 1.7em;
   height: 0.85em;
   overflow: hidden;
-  border-radius: 50%;
+  border-radius: 999px;
 }
 
 .calm .dl-row {
@@ -94,28 +96,29 @@
 
 .sp-window {
   position: relative;
-  aspect-ratio: 1;
+  aspect-ratio: 4 / 3;
   width: 100%;
   max-width: 560px;
   overflow: hidden;
-  border-radius: 50%;
+  border-radius: calc(var(--r) * 0.72);
   background: var(--k);
+  box-shadow: 0 20px 40px -20px #00000040;
 }
 
 .sp-window img {
   position: absolute;
   inset: 0;
-  clip-path: circle(0% at 50% 50%);
-  transform: scale(1.25);
+  opacity: 0;
+  transform: scale(1.1);
   transition:
-    clip-path 0.7s var(--e),
-    transform 1s var(--e);
+    opacity 0.6s var(--e),
+    transform 0.9s var(--e);
 }
 
 .sp-window img.on {
   z-index: 1;
-  clip-path: circle(72% at 50% 50%);
-  transform: none;
+  opacity: 1;
+  transform: scale(1);
 }
 
 .sp-side {
@@ -172,37 +175,6 @@
   fill: none;
   stroke: currentColor;
   stroke-width: 1.6;
-}
-
-/* ---------- Closing circle ---------- */
-.cl {
-  background: var(--k);
-}
-
-.cl-fill {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 24px;
-  min-height: 100vh;
-  min-height: 100svh;
-  padding: 90px var(--x);
-  background: var(--o);
-  text-align: center;
-}
-
-.cl-title {
-  max-width: 9em;
-  font-size: clamp(52px, 10vw, 170px);
-  line-height: 0.95;
-  letter-spacing: -0.06em;
-  text-wrap: balance;
-}
-
-.cl-text {
-  max-width: 34ch;
-  font-size: clamp(18px, 1.5vw, 22px);
 }
 
 @media (max-width: 820px) {

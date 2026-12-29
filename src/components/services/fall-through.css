@@ -50,7 +50,7 @@
 }
 
 .ft-layer.end {
-  background: var(--o);
+  background: var(--k);
 }
 
 /* ---------- Words ---------- */
@@ -105,7 +105,7 @@
   align-content: space-between;
   align-items: start;
   background: none;
-  color: var(--k);
+  color: #fff;
 }
 
 .ft-tx.last div {
@@ -116,13 +116,35 @@
 
 .ft-tx.last div a {
   display: inline-block;
-  margin-right: 0.32em;
-  border-bottom: 0.045em solid #0000;
-  transition: border-color 0.25s;
+  transform-origin: left center;
+  transition:
+    opacity 0.4s var(--e),
+    filter 0.4s var(--e),
+    color 0.3s,
+    transform 0.3s var(--e);
 }
 
-.ft-tx.last div a:hover {
-  border-color: currentColor;
+.ft-tx.last div a:not(:last-child)::after {
+  content: "";
+  display: inline-block;
+  width: 0.13em;
+  height: 0.13em;
+  margin: 0 0.3em 0.06em;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.4;
+  vertical-align: middle;
+}
+
+.ft-tx.last div:has(a:hover, a:focus-visible) a:not(:hover):not(:focus-visible) {
+  opacity: 0.28;
+  filter: blur(4px);
+}
+
+.ft-tx.last div a:hover,
+.ft-tx.last div a:focus-visible {
+  color: var(--o);
+  transform: scale(1.05);
 }
 
 /* ---------- Top shade and step dots ---------- */
@@ -229,7 +251,7 @@
   gap: 60px;
   margin: 0;
   padding-top: 110px;
-  background: var(--o);
+  background: var(--k);
 }
 
 .calm .ft-layer.end,

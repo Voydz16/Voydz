@@ -8,10 +8,12 @@ export interface NavLink {
 export const mainNav: NavLink[] = [
   { href: "#services", label: "Services" },
   { href: "#work", label: "Work" },
-  { href: "#process", label: "Process" },
   { href: "#assets", label: "Assets" },
-  { href: "#team", label: "Team" },
+  { href: "#graveyard", label: "Graveyard" },
 ];
+
+/** Nav hashes that are actually their own route, so they get a real Link. */
+export const pageFor: Record<string, string> = { "#assets": "/assets", "#graveyard": "/graveyard" };
 
 export const aiAssistants = [
   { name: "Claude", url: "https://claude.ai/new?q=" },

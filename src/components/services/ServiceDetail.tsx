@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { HeadingReveal } from "@/components/motion/HeadingReveal";
+import { ImageReveal } from "@/components/motion/ImageReveal";
 import { ArrowIcon } from "@/components/ui/icons";
 import { ScrollLink } from "@/components/ui/ScrollLink";
 import { SplitHeading } from "@/components/ui/SplitText";
@@ -62,16 +63,16 @@ export function ServiceDetail({ service }: { service: ServicePage }) {
             <SplitHeading text="What we make" />
             <p className="mut">{service.summary}</p>
           </div>
-          <div className="svp-grid">
+          <div className="svp-feats">
             {service.offerings.map((item, i) => (
-              <article key={item.title} className="svp-card bz">
-                <div className="im">
-                  <Image src={item.image} alt="" sizes="(max-width: 820px) 94vw, 46vw" />
-                </div>
-                <div className="svp-card-tx">
-                  <span className="svp-n">{number(i)}</span>
+              <article key={item.title} className={i % 2 ? "svp-feat rev" : "svp-feat"}>
+                <div className="svp-feat-tx">
+                  <span className="svp-feat-n">{number(i)}</span>
                   <h3>{item.title}</h3>
                   <p className="mut">{item.text}</p>
+                </div>
+                <div className="im">
+                  <Image src={item.image} alt="" sizes="(max-width: 820px) 94vw, 46vw" />
                 </div>
               </article>
             ))}
@@ -88,26 +89,40 @@ export function ServiceDetail({ service }: { service: ServicePage }) {
               All projects <ArrowIcon />
             </ScrollLink>
           </div>
-          <div className="svp-work-list">
-            {work.map((project) => (
-              <article key={project.title} className="svp-proj bz dk">
-                <div className="im">
-                  <Image src={project.image} alt={project.alt} sizes="(max-width: 820px) 94vw, 50vw" />
-                </div>
-                <div className="svp-proj-tx">
-                  <h3>{project.title}</h3>
-                  <p>{project.description}</p>
-                  <dl>
-                    {project.meta.map((row) => (
-                      <div key={row.label}>
-                        <dt>{row.label}</dt>
-                        <dd>{row.value}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                </div>
-              </article>
-            ))}
+          <div className="svp-work-grid">
+            <article className="svp-proj-feat">
+              <div className="im">
+                <Image src={work[0].image} alt={work[0].alt} sizes="(max-width: 1000px) 94vw, 60vw" />
+              </div>
+              <dl className="svp-proj-feat-meta">
+                {work[0].meta.map((row) => (
+                  <div key={row.label}>
+                    <dt>{row.label}</dt>
+                    <dd>{row.value}</dd>
+                  </div>
+                ))}
+              </dl>
+              <div className="svp-proj-feat-ov">
+                <span className="svp-eyebrow">Featured project</span>
+                <h3>{work[0].title}</h3>
+                <p>{work[0].description}</p>
+              </div>
+            </article>
+            {work.length > 1 && (
+              <div className="svp-proj-mini-list">
+                {work.slice(1, 3).map((project) => (
+                  <article key={project.title} className="svp-proj-mini">
+                    <div className="im">
+                      <Image src={project.image} alt={project.alt} sizes="(max-width: 820px) 94vw, 480px" />
+                    </div>
+                    <div className="svp-proj-mini-ov">
+                      <h4>{project.title}</h4>
+                      <p>{project.description}</p>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            )}
           </div>
         </div>
       </section>
@@ -121,8 +136,8 @@ export function ServiceDetail({ service }: { service: ServicePage }) {
           <SplitHeading text="Built for every stage" />
           <div className="svp-stage-grid">
             {service.stages.map((stage, i) => (
-              <div key={stage.title} className="svp-stage bz">
-                <span className="svp-n">{number(i)}</span>
+              <div key={stage.title} className="svp-stage">
+                <span className="svp-stage-n">{number(i)}</span>
                 <h3>{stage.title}</h3>
                 <p className="mut">{stage.text}</p>
               </div>
@@ -160,9 +175,11 @@ export function ServiceDetail({ service }: { service: ServicePage }) {
         <div className="in">
           <Link href={`/services/${next.slug}`} className="svp-next-link">
             <span className="svp-next-label">Next service · {number(servicePages.indexOf(next))}</span>
-            <span className="svp-next-title">{next.title}</span>
-            <span className="svp-next-img im" aria-hidden="true">
-              <Image src={next.image} alt="" sizes="(max-width: 820px) 60vw, 420px" />
+            <span className="svp-next-main">
+              <span className="svp-next-img im" aria-hidden="true">
+                <Image src={next.image} alt="" sizes="(max-width: 820px) 72px, 110px" />
+              </span>
+              <span className="svp-next-title">{next.title}</span>
             </span>
             <span className="svp-next-go" aria-hidden="true">
               <ArrowIcon />
@@ -170,6 +187,8 @@ export function ServiceDetail({ service }: { service: ServicePage }) {
           </Link>
         </div>
       </section>
+      <ImageReveal selector=".svp-feat .im" />
+      <ImageReveal selector=".svp-proj-feat .im" />
       <HeadingReveal />
     </main>
   );

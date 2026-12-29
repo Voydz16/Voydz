@@ -1,24 +1,12 @@
-import { Fragment } from "react";
 import { ServiceStack } from "@/components/sections/service-stack/ServiceStack";
-import { SplitHeading } from "@/components/ui/SplitText";
+import { SplitHeading, SplitTitle } from "@/components/ui/SplitText";
 import { ArrowIcon } from "@/components/ui/icons";
 import { ScrollLink } from "@/components/ui/ScrollLink";
 import { approachSteps } from "@/content/process";
 
 /** Page heading whose words rise in one after another on load. */
 export function PageTitle({ text }: { text: string }) {
-  return (
-    <h1 className="svp-h1">
-      {text.split(" ").map((word, i) => (
-        <Fragment key={i}>
-          {i > 0 && " "}
-          <span className="sp">
-            <i style={{ animationDelay: `${0.08 + i * 0.06}s` }}>{word}</i>
-          </span>
-        </Fragment>
-      ))}
-    </h1>
-  );
+  return <SplitTitle text={text} className="svp-h1" />;
 }
 
 /** Our approach: the four steps as stacking cards. */

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowIcon } from "@/components/ui/icons";
 import { images } from "@/config/images";
 import { ScrollLink } from "@/components/ui/ScrollLink";
@@ -41,9 +42,9 @@ export function Divisions() {
             <div>
               <h3>VOYDZ Assets</h3>
               <p>Digital products for other designers, from icon packs to 3D.</p>
-              <ScrollLink className="pill l" href="#assets">
+              <Link className="pill l" href="/assets">
                 Browse Assets <ArrowIcon />
-              </ScrollLink>
+              </Link>
             </div>
           </article>
         </div>
