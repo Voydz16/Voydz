@@ -22,6 +22,17 @@
 
 html {
   background: var(--k);
+  /* No translucent box over links and buttons when tapped (inherited). */
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Taps and long presses on controls never select their text. */
+button,
+label,
+#hd,
+#mn {
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 body {
